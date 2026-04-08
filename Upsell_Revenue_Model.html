@@ -1,0 +1,134 @@
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#1a1a1a;color:#e8e6e0;padding:24px 16px 40px;min-height:100vh}
+  .wrap{max-width:720px;margin:0 auto}
+  .title{text-align:center;margin-bottom:20px}
+  .title h1{font-size:20px;font-weight:700}
+  .title p{font-size:13px;color:#999;margin-top:4px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  .kpi{background:#2a2a28;border-radius:12px;padding:16px;border:1px solid #3d3d3a;text-align:center}
+  .kpi-v{font-size:24px;font-weight:600}
+  .kpi-l{font-size:11px;color:#999;margin-top:3px}
+  .g{color:#5DCAA5}
+  .sec{background:#2a2a28;border-radius:12px;padding:20px;margin-bottom:16px;border:1px solid #3d3d3a}
+  .sec h3{font-size:15px;font-weight:600;margin-bottom:14px}
+  .note{font-size:12px;color:#73726c;margin-top:8px;line-height:1.5}
+  .funnel{display:flex;flex-direction:column;gap:3px;margin-bottom:12px}
+  .f-step{display:flex;align-items:stretch;border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .15s}
+  .f-step:hover{transform:translateX(4px)}
+  .f-step.active{outline:2px solid #e8e6e0;outline-offset:-2px}
+  .f-num{width:44px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;flex-shrink:0}
+  .f-body{flex:1;padding:12px 14px;background:#1a1a1a;border:1px solid #3d3d3a;border-left:none;display:flex;justify-content:space-between;align-items:center;border-radius:0 10px 10px 0}
+  .f-body h4{font-size:14px;font-weight:500}
+  .f-body p{font-size:11px;color:#999;margin-top:1px}
+  .f-tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;white-space:nowrap;flex-shrink:0;margin-left:10px}
+  #detail-panel{transition:all .2s}
+  #detail-body{font-size:13px;color:#b4b2a9;line-height:1.7}
+  #detail-body b{color:#e8e6e0;font-weight:600}
+  .vs{display:flex;gap:10px;margin-bottom:10px}
+  .vs-card{flex:1;border-radius:10px;padding:14px;border:1px solid #3d3d3a}
+  .vs-card h4{font-size:13px;font-weight:600;margin-bottom:4px}
+  .vs-card p{font-size:12px;color:#b4b2a9;line-height:1.4}
+  .vs-bad{background:#3a2020;border-color:#5a3030}
+  .vs-bad h4{color:#F09595}
+  .vs-good{background:#1e3a24;border-color:#2e5a34}
+  .vs-good h4{color:#97C459}
+  .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .bar-label{font-size:12px;color:#999;width:120px;flex-shrink:0;text-align:right}
+  .bar-track{flex:1;height:24px;background:#3d3d3a;border-radius:6px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:8px}
+  .bar-val{font-size:11px;font-weight:500;white-space:nowrap;color:#fff}
+  .footer{text-align:center;font-size:12px;color:#73726c;margin-top:8px}
+</style>
+
+<div class="wrap">
+  <div class="title">
+    <h1>Wawa Smart Upsell — Strategy Model</h1>
+    <p>Pre-order checkout upselling · 5 touchpoints</p>
+  </div>
+
+  <div class="grid2">
+    <div class="kpi"><div class="kpi-v g">+22%</div><div class="kpi-l">Target AOV lift</div></div>
+    <div class="kpi"><div class="kpi-v g">$2.24</div><div class="kpi-l">Revenue per order added</div></div>
+    <div class="kpi"><div class="kpi-v">$10.18</div><div class="kpi-l">Current avg mobile order</div></div>
+    <div class="kpi"><div class="kpi-v">$12.42</div><div class="kpi-l">Target avg with upsells</div></div>
+  </div>
+
+  <div class="sec">
+    <h3>The upsell funnel — 5 touchpoints, in order</h3>
+    <div class="funnel" id="funnel"></div>
+    <div class="note">Each touchpoint is a single, non-interrupting card — never a popup or modal. The user scrolls past them naturally. This avoids the "pop-up fatigue" that kills kiosk conversion rates.</div>
+  </div>
+
+  <div class="sec" id="detail-panel">
+    <h3 id="detail-title">1. Size upgrade — item configuration screen</h3>
+    <div id="detail-body"></div>
+  </div>
+
+  <div class="sec">
+    <h3>Anti-pattern awareness — what NOT to do</h3>
+    <div class="vs">
+      <div class="vs-card vs-bad"><h4>Pop-up after every item</h4><p>"Want a drink?" [no] "Fries?" [no] "Dessert?" [NO] — serial interruption leads to 12%+ cart abandonment.</p></div>
+      <div class="vs-card vs-good"><h4>Batched inline cards</h4><p>All suggestions visible in one scroll on the cart screen. User adds what they want, skips what they don't. No dismissals needed.</p></div>
+    </div>
+    <div class="vs">
+      <div class="vs-card vs-bad"><h4>Generic suggestions</h4><p>"You might also like: napkins, ketchup, a salad." Random items feel robotic and irrelevant.</p></div>
+      <div class="vs-card vs-good"><h4>History-driven context</h4><p>"You order Mac &amp; Cheese 3x/month" — the reason shown next to the suggestion turns a sales pitch into a helpful reminder.</p></div>
+    </div>
+    <div class="note">A kiosk study found that reducing prompt count by 50% while improving targeting maintained upsell acceptance rates with 4x lower cart abandonment.</div>
+  </div>
+
+  <div class="sec">
+    <h3>Upsell acceptance benchmarks</h3>
+    <div class="bar-row"><span class="bar-label">McDonald's "make it a meal"</span><div class="bar-track"><div class="bar-fill" style="width:80%;background:#C8102E"><span class="bar-val">~40% acceptance</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">Kiosk size upgrade</span><div class="bar-track"><div class="bar-fill" style="width:50%;background:#7B1FA2"><span class="bar-val">~25% acceptance</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">Mobile suggestive sell</span><div class="bar-track"><div class="bar-fill" style="width:34%;background:#E8880A"><span class="bar-val">~17% (industry avg)</span></div></div></div>
+    <div class="bar-row"><span class="bar-label">Wawa current (est.)</span><div class="bar-track"><div class="bar-fill" style="width:16%;background:#888780"><span class="bar-val">~8% or less</span></div></div></div>
+    <div class="bar-row"><span class="bar-label" style="font-weight:600;color:#e8e6e0">Wawa target</span><div class="bar-track"><div class="bar-fill" style="width:50%;background:#2E7D32"><span class="bar-val">~25% (personalized)</span></div></div></div>
+    <div class="note">Only 57% of mobile order pickup shoppers receive any suggestive sell at all (2025 QSR study). Wawa's opportunity is simply showing up where most apps don't.</div>
+  </div>
+
+  <div class="footer">Strategy model · Estimates based on industry benchmarks</div>
+</div>
+
+<script>
+var steps = [
+  {num:'1',color:'#7B1FA2',title:'Size upgrade',sub:'Item config screen',tag:'+$1.50–2.50',tagBg:'#EDE7F6',tagColor:'#4A148C'},
+  {num:'2',color:'#C8102E',title:'Meal deal bundle',sub:'Cart screen, top card',tag:'+$2.99 bundle',tagBg:'#FFF5F5',tagColor:'#C8102E'},
+  {num:'3',color:'#E8880A',title:'Personalized add-ons',sub:'Cart screen, below bundle',tag:'+$1.29–3.99',tagBg:'#FFF8E1',tagColor:'#E8880A'},
+  {num:'4',color:'#1565C0',title:'LTO spotlight',sub:'Cart screen, dark card',tag:'+$4.49–5.99',tagBg:'#E3F2FD',tagColor:'#1565C0'},
+  {num:'5',color:'#2E7D32',title:'Points nudge',sub:'Checkout summary',tag:'+$0.50–2.00',tagBg:'#E8F5E9',tagColor:'#2E7D32'}
+];
+
+var details = [
+  {title:'1. Size upgrade — item configuration screen',body:'<b>Where:</b> On the item customization screen, after the user has committed to a product but before adding to cart.<br><br><b>Prompt design:</b> A subtle purple banner below the size selector: "Upgrade to 16\\" for just $2.50 more — double the hoagie." Uses the anchoring effect: once the user sees the base price, the incremental cost feels trivial.<br><br><b>Trigger logic:</b> Only shown for items with a size upgrade path (hoagies, beverages). Not shown for items already at max size.<br><br><b>Psychology:</b> This is the easiest upsell to accept because the user is already in configuration mode — they\'re making choices. Adding one more toggle feels natural, not interruptive. McDonald\'s reports ~40% acceptance on "make it a meal" at exactly this moment.<br><br><b>Expected lift:</b> +$1.50–2.50 per accepting user, ~20–25% acceptance rate.'},
+  {title:'2. Meal deal bundle — top of cart screen',body:'<b>Where:</b> First card the user sees when they land on the cart screen, above their order summary.<br><br><b>Prompt design:</b> Red background card with "DEAL" badge, product thumbnails of the bundled items (e.g. chips + cookie), a struck-through original price next to the bundle price, and a single "+ Add meal deal" CTA button.<br><br><b>Trigger logic:</b> Only shown when the cart contains a main item (hoagie, bowl, burger) but is missing a common side and/or drink. The bundle composition adapts: hoagie → chips + drink, breakfast sandwich → hash brown + coffee, bowl → side + fountain drink.<br><br><b>Psychology:</b> Bundling leverages the "completeness" instinct — an incomplete meal feels like a missed opportunity. The crossed-out price creates loss aversion ("I\'m losing $1.50 if I don\'t add this"). McDonald\'s combo conversion runs ~40% because the framing is "save money" not "spend more."<br><br><b>Expected lift:</b> +$2.99 per accepting user, ~30–40% acceptance rate.'},
+  {title:'3. Personalized add-ons — mid-cart suggestions',body:'<b>Where:</b> Below the meal deal card, a white card titled "You might also like" with 2–3 individual item rows.<br><br><b>Prompt design:</b> Each row shows: item name, a contextual reason in amber text ("You order this 3x/month", "Pairs great with hoagies", "Your usual add-on"), price, and a + button. Max 3 items to avoid decision fatigue.<br><br><b>Trigger logic:</b> Items are ranked by a simple scoring model: (purchase frequency with this cart\'s main item) × (recency of last purchase) × (margin weight). Items already in the cart or in the bundle are excluded. For new users with no history, fall back to store-level best sellers for the current daypart.<br><br><b>Psychology:</b> The contextual reason is the key differentiator from generic suggestions. "You order this 3x/month" feels like a personal assistant, not a sales pitch. Amazon attributes 35% of its revenue to this exact pattern. The + button (not a popup) lets users add without interruption.<br><br><b>Expected lift:</b> +$1.29–3.99 per accepting user, ~15–20% acceptance rate.'},
+  {title:'4. LTO spotlight — dark card in cart',body:'<b>Where:</b> Below the personalized suggestions, a dark-background card that visually breaks from the white card pattern to draw attention.<br><br><b>Prompt design:</b> "LIMITED TIME" badge in amber, product name and tagline ("New! Try it before it\'s gone"), price, and a + button. One item only — never multiple LTOs competing for attention.<br><br><b>Trigger logic:</b> Only shown when an active LTO exists and the user hasn\'t ordered it in the last 7 days. Rotates across LTO catalog. Suppressed if the cart already has 4+ items (the user is already spending plenty — don\'t push further).<br><br><b>Psychology:</b> Scarcity + novelty. The dark card creates a pattern interrupt ("this is different") and the "limited time" framing creates FOMO. QSR data shows LTOs can boost sales by up to 20% when executed well. The 4+ item suppression rule prevents the upsell stack from feeling aggressive.<br><br><b>Expected lift:</b> +$4.49–5.99 per accepting user, ~8–12% acceptance rate.'},
+  {title:'5. Points nudge — checkout summary',body:'<b>Where:</b> In the order summary card, directly below the total, as an amber text line.<br><br><b>Prompt design:</b> "+ Earn 142 points on this order" shown dynamically. If the user is close to a reward threshold: "Add $2.10 more to earn your next free coffee!" with a small progress bar. No button — just information that motivates a scroll back up to add something.<br><br><b>Trigger logic:</b> Always shown. The threshold nudge only appears when the gap is ≤$3.00 (achievable with a single small add-on). The specific reward mentioned matches the user\'s most-redeemed reward type.<br><br><b>Psychology:</b> The Endowed Progress Effect — when people see they\'re close to a goal, they\'re motivated to complete it. This doesn\'t add a new prompt to the flow; it reframes the spending they\'ve already done as progress toward something free. It\'s the softest upsell in the stack but drives surprisingly consistent incremental spend.<br><br><b>Expected lift:</b> +$0.50–2.00 per nudged user, ~25–30% of users who see the threshold message add an item.'}
+];
+
+var activeStep = 0;
+
+function renderFunnel(){
+  var h = '';
+  steps.forEach(function(s, i){
+    h += '<div class="f-step'+(i===activeStep?' active':'')+'" onclick="showStep('+i+')">';
+    h += '<div class="f-num" style="background:'+s.color+'">'+s.num+'</div>';
+    h += '<div class="f-body"><div><h4>'+s.title+'</h4><p>'+s.sub+'</p></div>';
+    h += '<span class="f-tag" style="background:'+s.tagBg+';color:'+s.tagColor+'">'+s.tag+'</span></div></div>';
+  });
+  document.getElementById('funnel').innerHTML = h;
+}
+
+function showStep(i){
+  activeStep = i;
+  document.getElementById('detail-title').textContent = details[i].title;
+  document.getElementById('detail-body').innerHTML = details[i].body;
+  renderFunnel();
+  document.getElementById('detail-panel').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+renderFunnel();
+showStep(0);
+</script>
